@@ -1,63 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Survey Form</title>
-  </head>
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Survey Form</title>
-  </head>
 
-  <body>
-    <h1 id = "title">freeCodeCamp Survey Form</h1>
-    <p id = "description">Thank you for taking the time to help us improve the platform</p>
-    <form id = "survey-form">
-      <label for = "name" id = "name-label">Name</label>
-      <input required  type = "text" id = "name" name  = "name" placeholder = "Enter your name">
-      <div></div>
-      <label for = "email" id = "email-label">Email</label>
-      <input required type = "email" id = "email" name  = "email" placeholder = "Enter your Email">
-      <div></div>
-      <label for = "number" id = "number-label">Age(optional)</label>
-      <input type = "number" id = "number" name  = "number" placeholder = "Age" style = "width: 3rem" min = 4 max = "100">
-      <br></br>
-      <label for="dropdown">Which option best describes your current role?</label>
-      <br></br>
-      <select id="dropdown" name="role">
-  <option value="" disabled selected>Select current role</option>
-  <option value="student">Student</option>
-  <option value="job">Full Time Job</option>
-  <option value="learner">Full Time Learner</option>
-  <option value="other">Other</option>
-      </select>
-      <p>Would you recommend freeCodeCamp to a friend?</p>
-      <div></div>
-      <input type = "radio" name = "recommend" id = "Definitely" value = "Definitely">
-      <label for = "Definitely">Definitely</label>
-      <input type = "radio" name = "recommend" id = "Maybe" value = "Maybe">
-      <label for = "Maybe">Maybe</label>
-      <input type = "radio" name = "recommend" id = "Not sure" value = "Not sure">
-      <label for = "Not sure">Not sure</label>
-      <p>What would you like to see improved? (Check all that apply)</p>
-      <input type = "checkbox" id = "Front-end Projects" value = "Front-end Projects" name = "checkbox">
-      <label for = "Front-end Projects">Front-end Projects</label>
-      <input type = "checkbox" id = "Back-end Projects" value = "Back-end Projects" name = "checkbox">
-      <label for = "Back-end Projects">Back-end Projects</label>
-      <input type = "checkbox" id = "Date Visualization" value = "Date Visualization" name = "checkbox">
-      <label for = "Date Visualization">Date Visualization</label>
-      <input type = "checkbox" id = "Challenges" value = "Challenges" name = "checkbox">
-      <label for = "Challenges">Challenges</label>
-      <input type = "checkbox" id = "Open Source Community" value = "Open Source Community" name = "checkbox">
-      <label for = "Open Source Community">Open Source Community</label>
-      <p>Any comments or suggestions?</p>
-      <textarea name = "comment" placeholder = "Enter your comment here..."></textarea>
-      <div></div>
-      <input type = "submit" id = "submit">
-    </form>
-  </body>
-</html>
-  <body></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playing Cards</title>
+  <style>
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    }
+    #playing-cards {
+      min-height: 43rem;
+      background-color: RGB(216,191,216); 
+      display: flex; 
+      justify-content: center; 
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 80px;
+      padding-bottom: 40px; 
+    }
+    .card {
+      position: relative;
+      display: flex;
+      width: calc(100% / 4);
+      height: 22rem;
+      border-radius: .7rem;
+      border: .1rem solid black;
+      font-weight: bold ;
+      font-size: xx-large;
+    }
+    .card.three {
+      color: red;
+    }
+    .card.five {
+      color: red;
+    }
+    .left {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      left: .5rem;
+      top: .4rem;
+      line-height: 1;
+    }
+    .middle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 3rem;
+      width: 100%;
+    }
+    .right {
+      display: flex;
+      position: absolute;
+      flex-direction: column;
+      align-items: center;
+      bottom: .25rem;
+      right: .65rem;
+      line-height: 1;
+      transform: rotate(180deg);
+    }
+    #tworotate {
+      transform: rotateX(180deg);
+    }
+    #heart {
+      transform: rotateX(180deg);
+    }
+    #fourrotate {
+      transform: rotateX(180deg);
+    }
+  </style>
+</head>
+
+<body>
+  <main id = "playing-cards">
+    <div class = "card one" style = "background-color: white">
+      <div class = "left">
+        <div>A</div>
+        <div>♠</div>     
+      </div>
+      <div class = "middle">♠</div>
+      <div class = "right">
+        <div>A</div>
+        <div>♠</div>
+      </div>
+    </div>
+    <div class = "card two" style = "background-color: white">
+      <div class = "left">
+        <div>2</div>
+        <div>♣</div>
+      </div>
+      <div class = "middle">
+        <div>♣</div>
+        <div id = "tworotate">♣</div>
+      </div>
+      <div class = "right">
+        <div>2</div>
+        <div>♣</div>
+      </div>
+    </div>
+    <div class = "card three" style = "background-color: white">
+      <div class = "left">
+        <div>3</div>
+        <div>♥</div>
+      </div>
+      <div class = "middle">
+        <div>♥</div>
+        <div>♥</div>
+        <div id = "heart">♥</div>
+      </div>
+      <div class = "right">
+        <div>3</div>
+        <div>♥</div>
+      </div>
+    </div>
+    <div class = "card four" style = "background-color: white">
+      <div class = "left">
+        <div>4</div>
+        <div>♣</div>
+      </div>
+      <div class = "middle">
+        <div>♣♣</div>
+        <div id = "fourrotate">♣♣</div>
+      </div>
+      <div class = "right">
+        <div>4</div>
+        <div>♣</div>
+      </div>
+    </div>
+    <div class = "card five" style = "background-color: white">
+      <div class = "left">
+        <div>5</div>
+        <div>♦</div>
+      </div>
+      <div class = "middle">
+        <div>♦♦</div>
+        <div>♦</div>
+        <div>♦♦</div>
+      </div>
+      <div class = "right">
+        <div>5</div>
+        <div>♦</div>
+      </div>
+    </div>
+  </main>
+</body>
+
 </html>
